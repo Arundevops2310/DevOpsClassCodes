@@ -1,0 +1,67 @@
+1️⃣ Basic Cluster Info
+kubectl version              # Show client & server version
+kubectl cluster-info         # Show cluster details
+kubectl get nodes            # List all nodes
+kubectl describe node <node> # Detailed info of a node
+kubectl get componentstatuses # Check cluster health
+
+
+2️⃣ Namespace Management
+kubectl get namespaces                 # List all namespaces
+kubectl create namespace my-namespace  # Create a namespace
+kubectl delete namespace my-namespace  # Delete a namespace
+kubectl config set-context --current --namespace=my-namespace # Switch namespace
+
+3️⃣ Pods
+kubectl get pods                        # List all pods
+kubectl get pods -o wide                 # List pods with more info
+kubectl describe pod <pod>               # Pod details
+kubectl logs <pod>                       # Show pod logs
+kubectl logs <pod> -c <container>        # Logs of a specific container
+kubectl exec -it <pod> -- /bin/      # Enter pod shell
+kubectl delete pod <pod>                 # Delete a pod
+
+4️⃣ Deployments
+kubectl create deployment my-app --image=nginx         # Create deployment
+kubectl get deployments                               # List deployments
+kubectl describe deployment my-app                    # Deployment details
+kubectl scale deployment my-app --replicas=5           # Scale deployment
+kubectl set image deployment/my-app nginx=nginx:1.21   # Update image
+kubectl rollout status deployment/my-app               # Check rollout status
+kubectl rollout undo deployment/my-app                 # Rollback
+kubectl delete deployment my-app                       # Delete deployment
+
+
+5️⃣ Services
+kubectl expose deployment my-app --type=NodePort --port=80    # Create service
+kubectl get services                                          # List services
+kubectl describe service my-app                               # Service details
+kubectl delete service my-app                                 # Delete service
+
+6️⃣ ConfigMaps & Secrets
+kubectl create configmap my-config --from-literal=key=value      # Create ConfigMap
+kubectl get configmaps                                           # List ConfigMaps
+kubectl describe configmap my-config                             # Details
+
+kubectl create secret generic my-secret --from-literal=user=admin # Create secret
+kubectl get secrets                                              # List secrets
+kubectl describe secret my-secret                                # Details
+
+
+7️⃣ Apply & Manage YAML
+kubectl apply -f myfile.yaml   # Create/update from YAML
+kubectl delete -f myfile.yaml  # Delete from YAML
+kubectl get all                # List all resources
+
+
+8️⃣ Debugging
+
+kubectl describe <resource> <name>  # Detailed info
+kubectl logs <pod>                  # Check logs
+kubectl exec -it <pod> -- sh        # Exec into pod
+kubectl top pod                     # View pod resource usage
+
+9️⃣ Useful Shortcuts
+kubectl get po       # Short for get pods
+kubectl get svc      # Short for get services
+kubectl get deploy   # Short for get deployments
